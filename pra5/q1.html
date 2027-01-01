@@ -3,18 +3,34 @@
 <head>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 <title>Experiment No. 5</title>
+<style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        input.ng-invalid.ng-touched {
+            border: 2px solid red;
+        }
+        input.ng-valid.ng-touched {
+            border: 2px solid green;
+        }
+        span {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Que.1. New Employee Registration Form with validation using ng-show</h1>
+    <h1>New Employee Registration Form with validation using ng-show</h1>
 <h3>Employee Registration</h3>
 
 <form name="empForm">
     Name:
     <input type="text" name="ename" ng-model="emp.name" required>
-    <span ng-show="empForm.ename.$touched && empForm.ename.$invalid">
-        Name is required
-    </span><br><br>
+  <span ng-show="empForm.ename.$touched && empForm.ename.$invalid">
+            Name is required
+        </span><br><br>
 
     Email:
     <input type="email" name="email" ng-model="emp.email" required>
